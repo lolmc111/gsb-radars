@@ -47,6 +47,7 @@ WhatsApp Desktop ──launchd (on new messages, ≤ every 30 min)──► engi
 ```
 
 - `engine/` — identical for everyone; replaced wholesale by `update.command`. Never edit it.
+- `canvas/` — the optional Canvas module (scripts are updated by `update.command`; your `courses.json`, `state/` and token date are not).
 - `me/` — yours: `me.yaml` (settings), `groups.md` (which groups, which tier), `prefs.md` (ranking rules in plain English), `task-prompt.md` (generated). Updates never touch it.
 - `raw/` — the last 14 days of exports (groups only, never DMs). `chats.txt` — your chat list.
 
@@ -56,7 +57,8 @@ The page's **?** button has a one-minute tour, this diagram animated, how rankin
 
 | Module | What it adds | What you set up once |
 |---|---|---|
-| **Canvas** | Assignments section + due dates on the calendar | Subscribe to your Canvas calendar feed in Google Calendar (Canvas → Calendar → Calendar Feed → copy URL → Google Calendar → Other calendars → From URL), on the same Google account as Drive. The chat finds its id. |
+| **Canvas (API)** | Assignments section incl. pre-work with no due date, course announcements, Canvas files filed into course folders on your Mac | One folder per course under `courses/`, then double-click `canvas/install-canvas.command` (Node 22 + a Canvas access token that stays on your Mac). See `canvas/README.md`. |
+| **Canvas (feed)** | Due dates only, on the page and the calendar; no install | Subscribe to your Canvas calendar feed in Google Calendar (Canvas → Calendar → Calendar Feed → copy URL → Google Calendar → Other calendars → From URL), on the same Google account as Drive. The chat finds its id. |
 | **Email** | School mail as items (official notices, things addressed to you) | Forward your @stanford.edu mail to that Gmail account; a filter applies label `GSB`, marks read, skips inbox. The chat walks you through it. |
 | **Instant refresh** | Page rebuilds minutes after each export instead of on schedule | Claude Code CLI installed and logged in. Skip it unless you already use Claude Code. |
 

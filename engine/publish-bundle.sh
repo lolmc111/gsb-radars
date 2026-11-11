@@ -9,6 +9,7 @@
 #   raw/<date>/_export.log  start / done / SYNC FAILED lines only
 #   groups.md, radar/prefs.md, radar/build.py, radar/render.py, radar/template.html
 #   me.yaml                 the user's settings (no secrets live there)
+#   canvas/snapshot.json    only when the Canvas module is set up
 #   VERSION, PUSHED_AT      kit version · UTC time this bundle was made
 # The file is overwritten in place, so Drive keeps one file (older versions live in its version history).
 set -u
@@ -44,6 +45,8 @@ cp "$KIT/me/prefs.md" "$SRC/radar/" 2>/dev/null
 cp "$KIT/me/me.yaml" "$SRC/" 2>/dev/null
 cp "$ENGINE/VERSION" "$SRC/" 2>/dev/null
 for f in build.py render.py template.html; do cp "$ENGINE/$f" "$SRC/radar/" 2>/dev/null; done
+# Canvas module (optional): the API snapshot written by canvas/canvas-sync.sh
+if [ -f "$KIT/canvas/snapshot.json" ]; then mkdir -p "$SRC/canvas" && cp "$KIT/canvas/snapshot.json" "$SRC/canvas/" 2>/dev/null; fi
 
 # Tier D / X jids are excluded (ignored groups, non-GSB groups). Everything else, including untiered U, goes in.
 EXCL=$(awk '/^## D /,/^## [^D]/' "$KIT/me/groups.md" 2>/dev/null | grep -oE '[0-9]+@g\.us' | sort -u)
@@ -65,17 +68,17 @@ echo "$PUSHED" > "$SRC/PUSHED_AT"
 
 ( cd "$SRC" && COPYFILE_DISABLE=1 /usr/bin/tar -cf "$WORK/$NAME" . ) 2>> "$LOG" || fail "tar failed"
 # Never open the existing Drive file for writing: once Drive for desktop has evicted it to an online-only
-# placeholder, cp over it fails with "Resource deadlock avoided" (EDEADLK). Write a NEW file next to it, then
-# rename it over the old one. The cloud task finds the bundle by title (newest modifiedTime), so a new id is fine.
-TMPN="$NAME.partial"
+# placeholder, cp over it fails with "Resource deadlock avoided" (EDEADLK). And never rename over it either:
+# Drive for desktop can treat that as a sync conflict and move the file to "Lost and Found" while still reporting
+# success locally (seen 2026-10-30). So: write a NEW hidden file next to it, delete the old one, then rename.
+# The cloud task finds the bundle by title (newest modifiedTime), so a new file id is fine.
+TMPN=".$NAME.partial"
 OKW=0
 for try in 1 2 3; do
   rm -f "$DEST/$TMPN" 2>/dev/null
   if cp "$WORK/$NAME" "$DEST/$TMPN" 2>> "$LOG" && cmp -s "$WORK/$NAME" "$DEST/$TMPN"; then
-    if mv -f "$DEST/$TMPN" "$DEST/$NAME" 2>> "$LOG"; then OKW=1; break; fi
-    say "rename over old bundle failed (try $try); deleting old bundle and retrying"
-    rm -f "$DEST/$NAME" 2>> "$LOG"
-    mv -f "$DEST/$TMPN" "$DEST/$NAME" 2>> "$LOG" && { OKW=1; break; }
+    if [ -e "$DEST/$NAME" ]; then rm -f "$DEST/$NAME" 2>> "$LOG"; sleep 5; fi
+    if [ ! -e "$DEST/$NAME" ] && mv "$DEST/$TMPN" "$DEST/$NAME" 2>> "$LOG"; then OKW=1; break; fi
   fi
   say "write attempt $try failed; retrying in 20s"
   sleep 20

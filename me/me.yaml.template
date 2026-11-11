@@ -23,8 +23,11 @@ run_times: "7:05, 13:05, 19:05"  # when the cloud task runs, in your timezone
 module_email: false              # forwarded school email → needs Gmail forwarding + a label (see README §Email)
 school_email: ""                 # e.g. you@stanford.edu
 gmail_label: "GSB"               # label your Gmail filter applies to forwarded school mail
-module_canvas: false             # Canvas due dates → needs your Canvas calendar feed subscribed in Google Calendar (see README §Canvas)
-canvas_calendar_id: ""           # the …@import.calendar.google.com id of that feed (the chat can look it up)
+module_canvas: false             # Canvas coursework on the page. Two ways, either or both (see README §Canvas):
+canvas_api: false                #   (a) canvas/install-canvas.command — Canvas API on your Mac: undated assignments, announcements, files filed into course folders
+courses_folder: ""               #       where those files go; default <kit>/courses (one folder per course, named like "ACCT 311")
+canvas_url: "https://canvas.stanford.edu"
+canvas_calendar_id: ""           #   (b) your Canvas calendar feed subscribed in Google Calendar: the …@import.calendar.google.com id (the chat can look it up)
 class_calendar_id: ""            # Google calendar that has your class schedule (usually your school account's primary calendar)
 school_events_calendar_id: ""    # optional: a school events calendar you subscribe to (…@import.calendar.google.com)
 personal_calendar_ids: ""        # optional, comma-separated: other calendars with your meetings, so already-scheduled events are not repeated as items

@@ -1,6 +1,6 @@
 #!/bin/bash
 # GSB Radar — update the engine without touching your settings.
-# Replaces engine/, the .command files, CLAUDE.md, README.md, KNOWN-ISSUES.md and the me/*.template files.
+# Replaces engine/, canvas/ (scripts only), the .command files, CLAUDE.md, README.md, KNOWN-ISSUES.md and the me/*.template files.
 # Never touches me/me.yaml, me/groups.md, me/prefs.md, raw/ or chats.txt.
 #
 # Where updates come from, in order of preference:
@@ -23,7 +23,8 @@ apply_from(){ # $1 = unpacked kit dir
   rm -rf "$KIT/engine"; cp -R "$SRC/engine" "$KIT/engine"
   for f in setup.command doctor.command update.command install.sh CLAUDE.md README.md KNOWN-ISSUES.md; do [ -f "$SRC/$f" ] && cp "$SRC/$f" "$KIT/$f"; done
   mkdir -p "$KIT/me"; for f in me.yaml.template groups.md.template prefs.md.template; do [ -f "$SRC/me/$f" ] && cp "$SRC/me/$f" "$KIT/me/$f"; done
-  chmod +x "$KIT"/*.command "$KIT"/engine/*.sh 2>/dev/null; xattr -dr com.apple.quarantine "$KIT" 2>/dev/null
+  mkdir -p "$KIT/canvas"; for f in canvas-sync.sh bridge.py install-canvas.command launchd.plist.template README.md; do [ -f "$SRC/canvas/$f" ] && cp "$SRC/canvas/$f" "$KIT/canvas/$f"; done
+  chmod +x "$KIT"/*.command "$KIT"/engine/*.sh "$KIT"/canvas/*.command "$KIT"/canvas/*.sh 2>/dev/null; xattr -dr com.apple.quarantine "$KIT" 2>/dev/null
   # me.yaml: add keys the new template knows and the user's file lacks (never changes existing values)
   /usr/bin/python3 - "$KIT/me/me.yaml.template" "$ME" <<'PY'
 import re,sys

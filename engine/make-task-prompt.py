@@ -56,8 +56,8 @@ def main():
     missing = [k for k in ('name', 'wa_names', 'drive_account', 'page_title') if not cfg.get(k)]
     if truthy(cfg.get('module_email')) and not cfg.get('school_email'):
         missing.append('school_email (module_email is on)')
-    if truthy(cfg.get('module_canvas')) and not cfg.get('canvas_calendar_id'):
-        missing.append('canvas_calendar_id (module_canvas is on)')
+    if truthy(cfg.get('module_canvas')) and not cfg.get('canvas_calendar_id') and not truthy(cfg.get('canvas_api')):
+        missing.append('canvas_calendar_id or canvas_api (module_canvas is on but neither source is set up)')
     if not cfg.get('class_calendar_id'):
         cfg['class_calendar_id'] = cfg.get('school_email') or 'primary'
     cfg.setdefault('run_times', '7:05, 13:05, 19:05')

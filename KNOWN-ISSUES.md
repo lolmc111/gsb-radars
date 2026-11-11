@@ -1,6 +1,12 @@
-# Known issues and limits — kit 1.0.0 (2026-10-12)
+# Known issues and limits — kit 1.1.0 (2026-11-11)
 
 Add to this file as pilots surface things. Newest first.
+
+## 1.1.0 (2026-11-11)
+- Fixed: Google Drive for desktop could silently move an overwritten bundle to "Lost and Found" (the Mac log still said BUNDLE OK, the page stopped updating). The bundle is now written as a new file and the old one deleted first.
+- New: Canvas API module (`canvas/`). Optional; the calendar-feed path still works and the two can be combined.
+- New: the cloud prompt starts with a SHELL RULE (file content is written with the Write/Edit tools, never through Bash). Without it a run could stall on an approval prompt nobody is there to answer.
+- Canvas module limits: token expires after at most 90 days (the page warns 10 days before); needs Node 22+; files over 50 MB are skipped; only courses with a folder are synced. Tested on one Mac.
 
 ## Not yet verified on a second Mac
 - The whole kit was derived from one working installation. `setup.command` has not yet been run end-to-end on a fresh Mac; the first pilot install is the test. Expect small snags around Homebrew's first install (password prompt, PATH) and the Full Disk Access dialog.

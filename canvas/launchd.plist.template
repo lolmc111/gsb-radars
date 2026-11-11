@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.gsb-radar.canvas-sync</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>__SCRIPT__</string>
+	</array>
+	<!-- 30 minutes before each scheduled Radar build (7:05 / 13:05 / 19:05). A run missed while the Mac
+	     was asleep fires on wake. canvas-sync.sh throttles itself to once per 2 hours. -->
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>35</integer></dict>
+		<dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>35</integer></dict>
+		<dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>35</integer></dict>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/tmp/gsb-radar-canvas-sync.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/gsb-radar-canvas-sync.log</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+</dict>
+</plist>
