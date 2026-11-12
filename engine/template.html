@@ -124,7 +124,7 @@ h2{font:700 20px/1.2 var(--display);margin:0;letter-spacing:-.005em}
 .dblock .dd{font:700 20px/1.1 var(--display)}
 .dblock.soon{background:var(--warn-soft);border-color:transparent}.dblock.soon .wd,.dblock.soon .dd{color:var(--warn)}
 .dblock.over{background:var(--danger-soft);border-color:transparent}.dblock.over .wd,.dblock.over .dd{color:var(--danger)}
-.dblock.none .dd{font:500 12px/1.2 var(--mono);color:var(--faint);padding-block:5px}
+.dblock.none{background:transparent;border-style:dashed}.dblock.none .wd{color:var(--faint)}.dblock.none .dd{color:var(--faint);font-weight:500}
 
 /* cards */
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
@@ -593,7 +593,7 @@ function dayDiff(iso){return Math.round((Date.parse(iso+'T00:00:00Z')-Date.parse
 function when(it){return it.deadline||it.date||null;}
 function dateBlock(it){
   const w=when(it);const b=el('div','dblock');
-  if(!w){b.classList.add('none');b.append(el('span','dd','Any\ntime'));return b;}
+  if(!w){b.classList.add('none');b.append(el('span','wd','no due'),el('span','dd','—'));return b;}
   const d=new Date(w+'T12:00:00Z');const diff=dayDiff(w);
   if(it.deadline&&diff<0)b.classList.add('over');else if(it.deadline&&diff<=1)b.classList.add('soon');
   b.append(el('span','wd',diff===0?'Today':diff===1?'Tmrw':WD[d.getUTCDay()]),el('span','dd',(d.getUTCMonth()+1)+'/'+d.getUTCDate()));
