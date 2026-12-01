@@ -1,6 +1,11 @@
-# Known issues and limits — kit 1.1.0 (2026-11-11)
+# Known issues and limits — kit 1.2.0 (2026-12-01)
 
 Add to this file as pilots surface things. Newest first.
+
+## 1.2.0 (2026-12-01)
+- Changed: the cloud task now runs **every hour at :05 from 6:05 to 23:05** (was 7:05 / 13:05 / 19:05). Runs that find the same bundle as last time stop in step 0 within seconds, so the extra runs cost little. Page lag after opening the Mac: usually under an hour.
+- **Upgrading from 1.1.x:** run `update.command`, then ask Claude "update my radar task": it sets `run_times` in `me/me.yaml` to the hourly default, it changes the scheduled task's schedule to `5 6-23 * * *` in your timezone and pastes the regenerated `me/task-prompt.md`. If you'd rather click: open the task in the Claude app, set the schedule to hourly 6:05–23:05, and paste the new prompt.
+- Instant refresh (`module_poke`) is **not available**: since late November 2026, a headless `claude -p` session refuses to fire a cloud scheduled task ("running a cloud scheduled task needs your approval"), and `--allowedTools` does not lift it. `poke-digest.sh` stays in the kit but is off by default, logs `POKE FAILED` without a notification, and `doctor.command` no longer treats that as a failure. Set `module_poke: false` if you had it on.
 
 ## 1.1.0 (2026-11-11)
 - Fixed: Google Drive for desktop could silently move an overwritten bundle to "Lost and Found" (the Mac log still said BUNDLE OK, the page stopped updating). The bundle is now written as a new file and the old one deleted first.
@@ -26,7 +31,7 @@ Add to this file as pilots surface things. Newest first.
 
 ## Cloud-side
 - First run creates the artifact; if the account's Claude lacks the `db`/`user` capabilities for artifacts, the page still publishes but check-offs won't persist (the page shows a yellow note).
-- The scheduled task runs on the user's own Claude usage. Three builds a day plus pokes is noticeable on a light plan.
+- The scheduled task runs on the user's own Claude usage. Hourly checks are cheap (most stop in step 0), but each real rebuild is a full run; a light plan will notice several a day. Narrow the hours (e.g. `5 8-22 * * *`) if needed.
 
 ## Harmless noise
 - `wacrawl sync` prints a warning about an existing default archive on some machines; the kit uses its own throwaway archive at `~/.wacrawl/gsb-radar.db` and never touches `~/.wacrawl/wacrawl.db`.

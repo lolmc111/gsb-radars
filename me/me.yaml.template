@@ -16,8 +16,8 @@ bundle_name: "gsb-radar-bundle.tar"
 
 # —— cloud side (onboarding chat) ——
 page_title: "GSB Group Radar"    # the cloud task finds (or creates) the page by this exact title; make it unique to you, e.g. "GSB Group Radar · Alex"
-trigger_id: ""                   # scheduled task id (trig_…) once created — used by the poke module only
-run_times: "7:05, 13:05, 19:05"  # when the cloud task runs, in your timezone
+trigger_id: ""                   # scheduled task id (trig_…) once created
+run_times: "every hour at :05 from 6:05 to 23:05"  # when the cloud task runs, in your timezone (cron: 5 6-23 * * *); runs with no new export stop within seconds
 
 # —— modules (all optional; false = that source is simply absent) ——
 module_email: false              # forwarded school email → needs Gmail forwarding + a label (see README §Email)
@@ -31,4 +31,4 @@ canvas_calendar_id: ""           #   (b) your Canvas calendar feed subscribed in
 class_calendar_id: ""            # Google calendar that has your class schedule (usually your school account's primary calendar)
 school_events_calendar_id: ""    # optional: a school events calendar you subscribe to (…@import.calendar.google.com)
 personal_calendar_ids: ""        # optional, comma-separated: other calendars with your meetings, so already-scheduled events are not repeated as items
-module_poke: false               # instant rebuild after each export → needs the Claude Code CLI installed and logged in
+module_poke: false               # NOT WORKING since late Nov 2026 (see KNOWN-ISSUES): leave false; the hourly schedule replaces it

@@ -54,7 +54,7 @@ if [ -n "$LASTDIR" ]; then
   if [ -n "$ST" ]; then H=$(age_h "$ST"); [ "$H" -le 26 ] && pass "last export started ${H}h ago ($(basename "$LASTDIR"))" || fail "last export was ${H}h ago" "WhatsApp Desktop may not have new messages, the Mac may have been asleep, or the job is broken. Run the test export at the end."; fi
   grep -q 'SYNC FAILED' "$LOG" 2>/dev/null && fail "last export: WhatsApp sync failed" "see $LOG; usually Full Disk Access (above) or WhatsApp Desktop not signed in."
   grep -q 'BUNDLE OK' "$LOG" 2>/dev/null && pass "last export: bundle reached Google Drive" || { grep -q 'BUNDLE FAILED' "$LOG" 2>/dev/null && fail "last export: bundle did not reach Google Drive" "$(grep 'BUNDLE FAILED' "$LOG" | tail -n1)"; }
-  if cfg_bool module_poke; then grep -q 'POKE OK' "$LOG" 2>/dev/null && pass "last export: cloud task poked" || { grep 'POKE FAILED' "$LOG" >/dev/null 2>&1 && fail "poke failed: $(grep 'POKE FAILED' "$LOG" | tail -n1 | cut -c1-120)" "run 'claude' in Terminal and sign in; or set module_poke: false in me/me.yaml (the cloud task still runs on schedule)."; }; fi
+  if cfg_bool module_poke; then grep -q 'POKE OK' "$LOG" 2>/dev/null && pass "last export: cloud task poked" || { grep 'POKE FAILED' "$LOG" >/dev/null 2>&1 && warn "instant refresh did not fire (expected since Nov 2026)" "set module_poke: false in me/me.yaml; the hourly schedule picks up the new export."; }; fi
   N=$(ls "$LASTDIR"/*.json 2>/dev/null | wc -l | tr -d ' '); [ "$N" -gt 0 ] && pass "$N group files in the last export" || fail "0 group files in the last export" "WhatsApp Desktop has no groups synced, or the sync failed (see above)."
 else fail "no export has ever run (raw/ is empty)" "run setup.command, or: bash ~/gsb-radar/engine/export.sh --force"; fi
 
@@ -66,8 +66,7 @@ cfg_bool module_email && [ -z "$(cfg school_email)" ] && fail "module_email is o
 cfg_bool module_canvas && [ -z "$(cfg canvas_calendar_id)" ] && fail "module_canvas is on but canvas_calendar_id is empty" "ask Claude to look it up (Google Calendar list_calendars) and regenerate the task prompt."
 if cfg_bool module_poke; then
   C=""; for c in $(ls -1dt "$HOME"/.nvm/versions/node/*/bin/claude 2>/dev/null) "$(command -v claude 2>/dev/null)" "$HOME/.claude/local/claude" "$HOME/.local/bin/claude" /opt/homebrew/bin/claude /usr/local/bin/claude; do [ -n "${c:-}" ] && [ -x "$c" ] && C="$c" && break; done
-  [ -n "$C" ] && pass "claude CLI found ($C)" || fail "module_poke is on but the claude CLI is not installed" "install Claude Code, or set module_poke: false."
-  [ -n "$(cfg trigger_id)" ] && pass "trigger_id set" || fail "module_poke is on but trigger_id is empty" "paste the scheduled task's id (trig_…) into me/me.yaml."
+  warn "module_poke is on, but instant refresh no longer works (see KNOWN-ISSUES 1.2.0)" "set module_poke: false in me/me.yaml."
 fi
 echo "        ${DIM}Whether the cloud task itself ran: check the task's history in the Claude app, or the 'Updated' time on your page.${NC}"
 

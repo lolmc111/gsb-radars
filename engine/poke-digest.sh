@@ -1,11 +1,11 @@
 #!/bin/bash
-# OPTIONAL module (me.yaml: module_poke: true). Fires the cloud Radar task right after a WhatsApp export, so the
-# page rebuilds within minutes instead of waiting for the next scheduled run. Needs the Claude Code CLI
-# installed and logged in on this Mac (`claude` in PATH). Without this module the cloud task still runs on its
-# 3×/day schedule — nothing breaks, the page is just a few hours staler.
+# OPTIONAL module (me.yaml: module_poke: true) — CURRENTLY NOT WORKING (kit 1.2.0, 2026-12-01).
+# It fires the cloud Radar task right after a WhatsApp export. Since late November 2026 a headless `claude -p`
+# session refuses to fire a cloud scheduled task ("needs your approval"), so it always ends in POKE FAILED.
+# The cloud task now runs hourly instead, so nothing depends on this. Kept for the day the restriction lifts.
 #
 # Safe by construction: always exits 0. A missing, broken or logged-out claude must never fail the export.
-# Failure is NOT silent: it logs "POKE FAILED …" and shows a macOS notification.
+# Failures are logged ("POKE FAILED …") but no longer raise a macOS notification.
 set -u
 . "$(dirname "$0")/lib.sh"
 TRIG="$(cfg trigger_id)"          # the scheduled task's id (trig_…), written by the onboarding chat
@@ -27,7 +27,6 @@ for c in $(ls -1dt "$HOME"/.nvm/versions/node/*/bin/claude 2>/dev/null) \
 done
 if [ -z "$CLAUDE" ]; then
   say "POKE FAILED no claude CLI found"
-  notify "Export done, but the claude CLI is not installed — the page updates on its next scheduled run instead."
   exit 0
 fi
 PATH="$(dirname "$CLAUDE"):/usr/local/bin:/opt/homebrew/bin:$PATH"; export PATH
@@ -58,9 +57,9 @@ case "$BODY" in
     say "POKE OK Radar fired" ;;
   *"OAuth session expired"*|*"Failed to authenticate"*|*"Invalid API key"*|*"not logged in"*|*"Not logged in"*)
     say "POKE FAILED auth — run 'claude login' in Terminal"
-    notify "Export done, but claude is logged out — run 'claude login' in Terminal. The page updates on its next scheduled run." ;;
+    ;;
   *)
     say "POKE FAILED no POKE_FIRED_OK in reply (rc=$RC); claude's output is above"
-    notify "Export done, but the cloud task was not triggered. It will run on schedule; see raw/<today>/_export.log." ;;
+    ;;
 esac
 exit 0

@@ -1,7 +1,7 @@
 #!/bin/bash
 # GSB Radar · Canvas module. Canvas → course folders + the Radar bundle. Read-only toward Canvas
 # (canvas-agent only sends GET requests and never submits anything). Installed by canvas/install-canvas.command,
-# run by launchd (com.gsb-radar.canvas-sync) 30 minutes before each scheduled Radar build and at login;
+# run by launchd (com.gsb-radar.canvas-sync) at 6:35, 12:35 and 18:35 and at login;
 # throttled to once per 2 h unless --force. See canvas/README.md.
 #   1. canvas-agent sync        → ~/canvas-vault (private mirror of the courses you chose)
 #   2. bridge.py file           → new Canvas files copied into <courses_folder>/<course>/

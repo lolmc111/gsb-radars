@@ -1,6 +1,6 @@
 # GSB Radar
 
-A private page that reads your Stanford GSB WhatsApp groups (and, if you switch them on, your forwarded school email and Canvas due dates) and sorts everything into **To do · Assignments · About you · Go, join or sign up · Good to know · FYI**, plus a month calendar. It rebuilds three times a day. You open one link in the morning instead of forty group chats.
+A private page that reads your Stanford GSB WhatsApp groups (and, if you switch them on, your forwarded school email and Canvas due dates) and sorts everything into **To do · Assignments · About you · Go, join or sign up · Good to know · FYI**, plus a month calendar. It checks for new messages every hour and rebuilds when there are any, so the page is usually fresh within an hour of opening your Mac. You open one link in the morning instead of forty group chats.
 
 Nothing runs on anyone else's server. Your Mac exports your own WhatsApp groups to your own Google Drive; your own Claude account reads that file and publishes the page. No passwords or tokens exist anywhere in the setup.
 
@@ -39,8 +39,8 @@ WhatsApp Desktop ──launchd (on new messages, ≤ every 30 min)──► engi
                                                                        ▼
                                    Google Drive / "GSB Radar (auto)" / gsb-radar-bundle.tar   (your Drive, auto-uploaded)
                                                                        │
-                              Claude scheduled task "GSB Group Radar (cloud)" · 7:05 / 13:05 / 19:05
-                              reads the bundle with the Google Drive connector, builds the page, keeps
+                              Claude scheduled task "GSB Group Radar (cloud)" · hourly :05, 6:05–23:05
+                              stops in seconds if the bundle is unchanged; otherwise reads the bundle with the Google Drive connector, builds the page, keeps
                               check-offs and votes in the page's own database
                                                                        ▼
                                                          your page (claude.ai/artifact/…)
@@ -60,7 +60,7 @@ The page's **?** button has a one-minute tour, this diagram animated, how rankin
 | **Canvas (API)** | Assignments section incl. pre-work with no due date, course announcements, Canvas files filed into course folders on your Mac | One folder per course under `courses/`, then double-click `canvas/install-canvas.command` (Node 22 + a Canvas access token that stays on your Mac). See `canvas/README.md`. |
 | **Canvas (feed)** | Due dates only, on the page and the calendar; no install | Subscribe to your Canvas calendar feed in Google Calendar (Canvas → Calendar → Calendar Feed → copy URL → Google Calendar → Other calendars → From URL), on the same Google account as Drive. The chat finds its id. |
 | **Email** | School mail as items (official notices, things addressed to you) | Forward your @stanford.edu mail to that Gmail account; a filter applies label `GSB`, marks read, skips inbox. The chat walks you through it. |
-| **Instant refresh** | Page rebuilds minutes after each export instead of on schedule | Claude Code CLI installed and logged in. Skip it unless you already use Claude Code. |
+| ~~Instant refresh~~ | Not available since late Nov 2026: a background `claude -p` can no longer fire a cloud task. The hourly schedule replaces it. | Leave `module_poke: false`. |
 
 The already-scheduled filter (events on your own calendar are not repeated as items) and the calendar's exams/classes need `class_calendar_id` — usually your school Google calendar. If your school calendar is a different Google account than your Drive account, subscribe to it from the Drive account; the chat explains.
 

@@ -60,7 +60,7 @@ def main():
         missing.append('canvas_calendar_id or canvas_api (module_canvas is on but neither source is set up)')
     if not cfg.get('class_calendar_id'):
         cfg['class_calendar_id'] = cfg.get('school_email') or 'primary'
-    cfg.setdefault('run_times', '7:05, 13:05, 19:05')
+    cfg.setdefault('run_times', 'every hour at :05 from 6:05 to 23:05')
     cfg.setdefault('timezone', 'America/Los_Angeles')
     cfg.setdefault('drive_folder', 'GSB Radar (auto)')
     cfg.setdefault('bundle_name', 'gsb-radar-bundle.tar')
