@@ -247,7 +247,7 @@ echo "  1. Open the Claude desktop app, start a new chat, and connect this folde
 echo "     (or run 'claude' in Terminal inside this folder, if you use Claude Code)."
 echo "  2. Say:  ${BOLD}set me up${NC}"
 echo "  Claude reads CLAUDE.md in this folder and interviews you: who you are, which groups matter, what you care about."
-echo "  It writes your answers into me/, then helps you create the cloud task that builds your page three times a day."
+echo "  It writes your answers into me/, then helps you create the cloud task that checks for new exports every hour and rebuilds your page."
 echo
 echo "  Later: ${BOLD}doctor.command${NC} diagnoses problems · ${BOLD}update.command${NC} installs new engine versions (never touches me/)."
 echo

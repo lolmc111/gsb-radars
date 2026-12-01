@@ -9,7 +9,7 @@
 		<string>/bin/bash</string>
 		<string>__SCRIPT__</string>
 	</array>
-	<!-- 30 minutes before each scheduled Radar build (7:05 / 13:05 / 19:05). A run missed while the Mac
+	<!-- Three times a day, so each hourly Radar check sees a Canvas snapshot under 6 hours old. A run missed while the Mac
 	     was asleep fires on wake. canvas-sync.sh throttles itself to once per 2 hours. -->
 	<key>StartCalendarInterval</key>
 	<array>

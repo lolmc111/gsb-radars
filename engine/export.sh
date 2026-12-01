@@ -3,8 +3,8 @@
 # Runs on this Mac via launchd (com.gsb-radar.export): when WhatsApp's database changes (WatchPaths) and hourly
 # (StartInterval) as a safety net. Throttled to once per 30 minutes; `--force` overrides.
 # After exporting it (1) writes ONE bundle file into Google Drive (publish-bundle.sh), which the cloud Radar task
-# reads through the Google Drive connector, and (2) if the poke module is on, pokes that task so the page
-# rebuilds within minutes (poke-digest.sh).
+# reads through the Google Drive connector (the task checks hourly), and (2) if the poke module is on, tries to
+# poke that task (poke-digest.sh; not working since Nov 2026, see KNOWN-ISSUES 1.2.0).
 set -u
 . "$(dirname "$0")/lib.sh"
 OUT="$KIT"
